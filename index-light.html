@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吴自圩 | 智能制造工程 作品集</title>
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES — Light Industrial Theme
+   ============================================================ */
+:root {
+  --bg-deep:    #f0f2f5;
+  --bg-panel:   #ffffff;
+  --bg-card:    #ffffff;
+  --blue-primary:   #1a56db;
+  --blue-bright:    #2563eb;
+  --blue-glow:      #1d4ed8;
+  --blue-pale:      #3b82f6;
+  --metal-dark:     #d1d5db;
+  --metal-mid:      #9ca3af;
+  --metal-light:    #6b7280;
+  --text-primary:   #111827;
+  --text-secondary: #4b5563;
+  --text-muted:     #9ca3af;
+  --accent-gold:    #b8860b;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --font-mono: 'Courier New', monospace;
+  --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.1), 0 4px 10px rgba(0,0,0,0.06);
+  --border-color: rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--blue-glow); text-decoration: none; transition: color .25s; }
+a:hover { color: var(--blue-primary); }
+
+/* ============================================================
+   BACKGROUND GEAR ANIMATIONS
+   ============================================================ */
+.gear-bg {
+  position: fixed; pointer-events: none; z-index: 0;
+  opacity: 0.06;
+}
+.gear-bg-1 { top: -120px; left: -100px; width: 500px; animation: spin-slow 60s linear infinite; }
+.gear-bg-2 { bottom: -150px; right: -130px; width: 400px; animation: spin-reverse 45s linear infinite; opacity: 0.04; }
+.gear-bg-3 { top: 40%; left: 60%; width: 300px; animation: spin-slow 50s linear infinite; opacity: 0.03; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes spin-reverse { to { transform: rotate(-360deg); } }
+
+/* ============================================================
+   TOP NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.nav-logo {
+  font-size: 1.5rem; font-weight: 700; letter-spacing: 2px;
+  color: var(--text-primary);
+  position: relative;
+}
+.nav-logo::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-bright), var(--blue-glow), transparent);
+}
+.nav-logo span { color: var(--blue-glow); }
+
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary); font-size: 0.92rem; font-weight: 500;
+  letter-spacing: 1px; position: relative; padding: 6px 0;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+  background: var(--blue-glow); transition: width .3s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--text-primary); }
+
+/* Mobile nav toggle */
+.nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-toggle span { width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: .3s; }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 100px 40px 80px;
+  overflow: hidden;
+}
+
+/* Blueprint grid overlay */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(26, 86, 219, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 86, 219, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 70%);
+}
+
+/* Scan line effect */
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+/* Animated gear logo */
+.hero-gear {
+  width: 140px; height: 140px; margin: 0 auto 32px;
+  animation: spin-slow 20s linear infinite;
+  filter: drop-shadow(0 0 30px rgba(37, 99, 235, 0.3));
+}
+.hero-gear-inner {
+  width: 60px; height: 60px;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  animation: spin-reverse 12s linear infinite;
+  filter: drop-shadow(0 0 15px rgba(37, 99, 235, 0.4));
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 18px; border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: 20px;
+  font-size: 0.82rem; letter-spacing: 2px; color: var(--blue-glow);
+  margin-bottom: 24px;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800;
+  letter-spacing: 4px; margin-bottom: 8px;
+  background: linear-gradient(135deg, #1a56db 0%, #2563eb 40%, #1e3a5f 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero h1 .dot {
+  color: var(--blue-glow);
+  -webkit-text-fill-color: var(--blue-glow);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem; color: var(--text-secondary); letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.hero-desc {
+  font-size: 0.95rem; color: var(--text-muted); max-width: 500px;
+  margin: 0 auto 36px; line-height: 1.8;
+}
+
+/* CTA Buttons */
+.hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 1px;
+  cursor: pointer; transition: all .3s; border: none;
+  position: relative; overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-primary), var(--blue-bright));
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.3);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 32px rgba(37, 99, 235, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid rgba(37, 99, 235, 0.4);
+  color: var(--blue-pale);
+}
+.btn-outline:hover {
+  border-color: var(--blue-glow);
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--text-primary);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  z-index: 2;
+}
+.scroll-indicator span { font-size: 0.7rem; letter-spacing: 2px; color: var(--text-muted); }
+.scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--blue-glow), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; height: 36px; }
+  50% { opacity: 1; height: 50px; }
+}
+
+/* ============================================================
+   HERO NAME AREA — brackets, glow, skill tags
+   ============================================================ */
+.hero-name-area {
+  display: flex; align-items: center; justify-content: center;
+  gap: 24px; margin: 8px 0 4px;
+}
+
+/* Decorative brackets flanking the name */
+.hero-bracket {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; opacity: 0.6;
+}
+.bracket-line {
+  width: 2px; height: 24px;
+  background: linear-gradient(to bottom, transparent, var(--blue-glow), transparent);
+  border-radius: 2px;
+}
+.bracket-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue-glow);
+  box-shadow: 0 0 8px var(--blue-glow);
+}
+.left-bracket .bracket-line { animation: bracketPulse 3s ease-in-out infinite; }
+.left-bracket .bracket-dot  { animation: dotPulse 3s ease-in-out 0.3s infinite; }
+.right-bracket .bracket-line { animation: bracketPulse 3s ease-in-out 0.6s infinite; }
+.right-bracket .bracket-dot  { animation: dotPulse 3s ease-in-out 0.9s infinite; }
+
+@keyframes bracketPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* Name core — contains h1 + subtitle + tags */
+.hero-name-core {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* Glow ring behind the name */
+.hero-glow-ring {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  width: 320px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(37,99,235,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glowBreath 4s ease-in-out infinite;
+}
+@keyframes glowBreath {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -55%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -55%) scale(1.08); }
+}
+
+/* Skill tags row under the name */
+.hero-tags {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem; color: var(--blue-pale);
+  letter-spacing: 1.5px; opacity: 0.7;
+}
+.hero-tags .tag-sep {
+  color: var(--text-muted); font-size: 0.6rem; opacity: 0.4;
+}
+
+/* ============================================================
+   SECTION COMMONS
+   ============================================================ */
+.section {
+  position: relative; z-index: 1;
+  padding: 100px 40px;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.section-header {
+  text-align: center; margin-bottom: 60px;
+}
+
+.section-label {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 3px;
+  color: var(--blue-glow); margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.section h2 {
+  font-size: 2.2rem; font-weight: 700; letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.section-divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--blue-primary), var(--blue-glow));
+  margin: 0 auto; border-radius: 2px;
+}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;
+  line-height: 1.9;
+}
+
+.about-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+
+.stat-card {
+  background: #f8f9fb;
+  border: 1px solid rgba(26, 86, 219, 0.2);
+  border-radius: var(--radius-md);
+  padding: 24px; text-align: center;
+  transition: border-color .3s, transform .3s;
+}
+.stat-card:hover {
+  border-color: rgba(37, 99, 235, 0.5);
+  transform: translateY(-4px);
+}
+.stat-number {
+  font-size: 2rem; font-weight: 800; color: var(--blue-glow);
+  font-family: var(--font-mono);
+}
+.stat-label {
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;
+}
+
+/* ============================================================
+   SKILLS SECTION
+   ============================================================ */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.skill-category {
+  background: var(--bg-panel);
+  border: 1px solid rgba(26, 86, 219, 0.15);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  transition: border-color .3s;
+}
+.skill-category:hover { border-color: rgba(37, 99, 235, 0.4); }
+
+.skill-category h3 {
+  font-size: 1.05rem; font-weight: 600; margin-bottom: 18px;
+  color: var(--blue-pale); letter-spacing: 1px;
+  display: flex; align-items: center; gap: 10px;
+}
+.skill-category h3 .icon { font-size: 1.3rem; }
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tag {
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 0.8rem; letter-spacing: 0.5px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   THUMBNAIL GALLERY (subtle, at bottom of projects)
+   ============================================================ */
+.gallery-sep {
+  margin: 48px 0 28px;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--text-muted); font-size: 0.7rem; letter-spacing: 2px;
+}
+.gallery-sep::before, .gallery-sep::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(26,86,219,0.2), transparent);
+}
+.gallery-sep::after { background: linear-gradient(90deg, rgba(26,86,219,0.2), transparent); }
+.gallery-sep::before { background: linear-gradient(90deg, transparent, rgba(26,86,219,0.2)); }
+
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.thumb-item {
+  background: #f8f9fb;
+  border: 1px solid rgba(26, 86, 219, 0.1);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color .3s, transform .2s;
+  cursor: pointer;
+}
+.thumb-item:hover {
+  border-color: rgba(26, 86, 219, 0.3);
+  transform: translateY(-2px);
+}
+
+.thumb-item-img {
+  width: 100%; height: 100px;
+  object-fit: cover;
+  display: block;
+  background: var(--bg-deep);
+  opacity: 0.8;
+  transition: opacity .3s;
+}
+.thumb-item:hover .thumb-item-img { opacity: 1; }
+
+.thumb-item-label {
+  padding: 6px 8px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   PROJECTS SECTION
+   ============================================================ */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--bg-panel);
+  border: 1px solid rgba(26, 86, 219, 0.15);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+.project-card:hover {
+  border-color: rgba(37, 99, 235, 0.5);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+}
+
+.project-thumb {
+  height: 200px; background: #f8f9fb;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+
+/* Mechanical blueprint placeholder for projects */
+.project-thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.85rem; letter-spacing: 1px;
+  background:
+    linear-gradient(rgba(26, 86, 219, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 86, 219, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.project-thumb-icon {
+  font-size: 3rem; opacity: 0.6;
+}
+
+/* Video in project card */
+.project-thumb-video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.project-thumb-video::-webkit-media-controls { filter: invert(0.9) hue-rotate(180deg); }
+
+/* Video play overlay */
+.project-thumb {
+  cursor: pointer;
+}
+.project-thumb .play-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.25);
+  opacity: 0; transition: opacity .3s;
+}
+.project-card:hover .play-overlay { opacity: 1; }
+.play-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(37,99,235,0.85);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  transition: transform .3s;
+}
+.project-card:hover .play-icon { transform: scale(1.1); }
+
+/* Video modal / lightbox */
+.video-modal {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .35s;
+}
+.video-modal.open { opacity: 1; pointer-events: all; }
+
+.video-modal-close {
+  position: absolute; top: 24px; right: 32px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 1.4rem; cursor: pointer; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .3s;
+}
+.video-modal-close:hover { background: rgba(255,255,255,0.2); }
+
+.video-modal-inner {
+  width: 90vw; max-width: 1100px; max-height: 85vh;
+  position: relative;
+}
+.video-modal-inner video {
+  width: 100%; height: auto; max-height: 80vh;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+  display: block;
+}
+
+.video-modal-info {
+  margin-top: 12px; text-align: center; color: var(--text-secondary);
+  font-size: 0.9rem; letter-spacing: 1px;
+}
+.video-modal-info strong { color: var(--blue-glow); }
+.video-modal-info .award { color: var(--accent-gold); }
+
+/* Image lightbox */
+.img-lightbox {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .35s;
+}
+.img-lightbox.open { opacity: 1; pointer-events: all; }
+
+.img-lightbox-close {
+  position: absolute; top: 24px; right: 32px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 1.4rem; cursor: pointer; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .3s;
+}
+.img-lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+.img-lightbox-inner {
+  max-width: 90vw; max-height: 85vh;
+  display: flex; flex-direction: column; align-items: center;
+}
+.img-lightbox-inner img {
+  max-width: 90vw; max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5);
+}
+.img-lightbox-label {
+  margin-top: 12px; color: var(--text-secondary);
+  font-size: 0.85rem; letter-spacing: 1px;
+}
+
+.project-thumb::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+  transition: left .6s;
+}
+.project-card:hover .project-thumb::after { left: 120%; }
+
+.project-body { padding: 24px; }
+
+.project-body h3 {
+  font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;
+  color: var(--text-primary);
+}
+.project-body p {
+  font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-tech .tag { font-size: 0.72rem; padding: 3px 10px; }
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+.contact-inner {
+  max-width: 600px; margin: 0 auto; text-align: center;
+}
+
+.contact-item {
+  display: flex; align-items: center; gap: 12px; justify-content: center;
+  padding: 12px 0; color: var(--text-secondary); font-size: 0.95rem;
+}
+.contact-icon { font-size: 1.2rem; color: var(--blue-glow); }
+
+.contact-links { display: flex; gap: 20px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+
+.contact-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--radius-sm);
+  border: 1px solid rgba(26, 86, 219, 0.25);
+  color: var(--text-secondary); font-size: 0.88rem;
+  transition: all .3s;
+}
+.contact-link:hover {
+  border-color: var(--blue-bright);
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  position: relative; z-index: 1;
+  text-align: center; padding: 40px;
+  border-top: 1px solid rgba(26, 86, 219, 0.15);
+  color: var(--text-muted); font-size: 0.82rem; letter-spacing: 1px;
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet / Mobile
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav { padding: 0 16px; height: 56px; }
+  .nav-logo { font-size: 1.2rem; }
+  .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0;
+    flex-direction: column; background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px); padding: 16px 24px; gap: 12px;
+    border-bottom: 1px solid rgba(26, 86, 219, 0.25);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 0.85rem; }
+  .nav-toggle { display: flex; }
+
+  /* Hero */
+  .hero { min-height: auto; padding: 90px 20px 60px; }
+  .hero h1 { font-size: 1.8rem; letter-spacing: 2px; }
+  .hero-subtitle { font-size: 0.85rem; letter-spacing: 1px; }
+  .hero-desc { font-size: 0.8rem; max-width: 100%; padding: 0 8px; }
+  .hero-bracket { display: none; }
+  .hero-name-area { gap: 4px; }
+  .hero-glow-ring { width: 180px; height: 90px; }
+  .hero-tags { font-size: 0.6rem; gap: 3px; flex-wrap: wrap; }
+  .hero-gear { width: 100px; height: 100px; margin-bottom: 20px; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  .hero-cta .btn { width: 100%; max-width: 260px; justify-content: center; }
+  .scroll-indicator { bottom: 16px; }
+
+  /* Sections */
+  .section { padding: 50px 16px; }
+  .section h2 { font-size: 1.6rem; }
+  .section-header { margin-bottom: 36px; }
+  .section-label { font-size: 0.7rem; letter-spacing: 2px; }
+
+  /* Projects */
+  .projects-grid { grid-template-columns: 1fr; gap: 16px; }
+  .project-thumb { height: 180px; }
+  .project-body { padding: 16px; }
+  .project-body h3 { font-size: 0.95rem; }
+  .project-body p { font-size: 0.8rem; margin-bottom: 10px; }
+  .project-tech .tag { font-size: 0.68rem; padding: 2px 8px; }
+
+  /* Thumbnail gallery */
+  .thumb-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .thumb-item-img { height: 80px; }
+  .thumb-item-label { font-size: 0.6rem; padding: 4px 4px; }
+  .gallery-sep { margin: 36px 0 20px; font-size: 0.65rem; }
+
+  /* Skills */
+  .skills-grid { grid-template-columns: 1fr; gap: 12px; }
+  .skill-category { padding: 20px; }
+  .skill-category h3 { font-size: 0.92rem; }
+  .skill-tags .tag { font-size: 0.72rem; padding: 3px 10px; }
+
+  /* Internship */
+  .internship-card { padding: 20px !important; flex-direction: column !important; align-items: center !important; text-align: center; }
+  .internship-card > div:first-child { font-size: 2.5rem !important; }
+
+  /* Contact */
+  .contact-item { font-size: 0.82rem; }
+  .contact-links { gap: 10px; }
+  .contact-link { padding: 8px 16px; font-size: 0.8rem; }
+
+  /* Video modal */
+  .video-modal-inner { width: 95vw; }
+  .video-modal-inner video { max-height: 50vh; }
+  .video-modal-info { font-size: 0.78rem; }
+  .video-modal-close { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 1.2rem; }
+
+  /* Image lightbox */
+  .img-lightbox-inner { max-width: 95vw; }
+  .img-lightbox-inner img { max-height: 55vh; }
+  .img-lightbox-label { font-size: 0.75rem; }
+  .img-lightbox-close { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 1.2rem; }
+
+  /* Footer */
+  .footer { padding: 24px 16px; font-size: 0.7rem; }
+}
+
+/* Extra small phones */
+@media (max-width: 400px) {
+  .hero { padding: 80px 12px 50px; }
+  .hero h1 { font-size: 1.5rem; }
+  .thumb-grid { grid-template-columns: repeat(2, 1fr); }
+  .thumb-item-img { height: 70px; }
+  .hero-cta .btn { font-size: 0.8rem; padding: 10px 20px; }
+}
+
+/* ============================================================
+   METAL TEXTURE OVERLAY
+   ============================================================ */
+.metal-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.02;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,0.02) 1px, rgba(0,0,0,0.02) 2px),
+    repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(0,0,0,0.01) 1px, rgba(0,0,0,0.01) 2px);
+}
+
+/* ============================================================
+   PARTICLE CANVAS
+   ============================================================ */
+#particleCanvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.55;
+}
+
+/* ============================================================
+   NAV SCROLLED STATE
+   ============================================================ */
+.nav.scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(0, 0, 0, 0.06);
+  height: 56px;
+}
+
+/* ============================================================
+   STAGGERED REVEAL DELAYS
+   ============================================================ */
+.reveal-stagger-1 { transition-delay: 0.05s !important; }
+.reveal-stagger-2 { transition-delay: 0.12s !important; }
+.reveal-stagger-3 { transition-delay: 0.19s !important; }
+.reveal-stagger-4 { transition-delay: 0.26s !important; }
+.reveal-stagger-5 { transition-delay: 0.33s !important; }
+.reveal-stagger-6 { transition-delay: 0.40s !important; }
+.reveal-stagger-7 { transition-delay: 0.47s !important; }
+.reveal-stagger-8 { transition-delay: 0.54s !important; }
+.reveal-stagger-9 { transition-delay: 0.61s !important; }
+
+/* ============================================================
+   ENHANCED HOVER — skill tag glow
+   ============================================================ */
+.tag {
+  transition: all 0.3s;
+}
+.tag:hover {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(37, 99, 235, 0.5);
+  color: var(--blue-pale);
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   ENHANCED PROJECT CARD — border glow on hover
+   ============================================================ */
+.project-card:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08), 0 0 40px rgba(37, 99, 235, 0.08);
+}
+
+/* ============================================================
+   ENHANCED — stat card number counter pulse
+   ============================================================ */
+.stat-card:hover .stat-number {
+  text-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+  transition: text-shadow 0.3s;
+}
+
+/* ============================================================
+   TYPING CURSOR
+   ============================================================ */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--blue-glow);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursorBlink 0.8s step-end infinite;
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ============================================================
+   GRADIENT SHIMMER — section divider animated
+   ============================================================ */
+.section-divider {
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   HERO BUTTON RIPPLE
+   ============================================================ */
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(0);
+  animation: rippleEffect 0.6s ease-out;
+  pointer-events: none;
+}
+@keyframes rippleEffect {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ============================================================
+   CAD-STYLE VIEWPORT CUBE
+   ============================================================ */
+.cad-cube-wrap {
+  position: fixed; bottom: 28px; right: 28px; z-index: 500;
+  width: 64px; height: 64px;
+  opacity: 0.55; transition: opacity 0.3s;
+  pointer-events: none;
+}
+.cad-cube-wrap:hover { opacity: 0.85; }
+.cad-cube-wrap .axis-label {
+  font-family: var(--font-mono); font-size: 8px;
+}
+.cad-cube-wrap .face-label {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 700;
+}
+
+/* ============================================================
+   BLUEPRINT DIMENSION LINES — section dividers
+   ============================================================ */
+.section-divider {
+  position: relative;
+}
+/* Extension lines */
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 1.5px;
+  height: 14px;
+  background: var(--blue-glow);
+  opacity: 0.5;
+}
+.section-divider::before { left: -28px; }
+.section-divider::after  { right: -28px; }
+
+/* Dimension arrows */
+.section-divider .dim-arrow {
+  position: absolute;
+  top: -3px;
+  width: 0; height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  opacity: 0.5;
+}
+.section-divider .dim-arrow-left  { left: -28px;  border-right: 8px solid var(--blue-glow); }
+.section-divider .dim-arrow-right { right: -28px; border-left: 8px solid var(--blue-glow); }
+
+/* Dimension text above section label */
+.dim-text {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  opacity: 0.5;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   DATUM SYMBOLS — decorative target markers
+   ============================================================ */
+.datum {
+  display: inline-block;
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--blue-glow);
+  border-radius: 50%;
+  text-align: center; line-height: 20px;
+  font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
+  color: var(--blue-glow);
+  opacity: 0.45;
+  margin: 0 4px;
+}
+
+/* ============================================================
+   ENGINEERING SPEC BAR — project cards
+   ============================================================ */
+.project-specs {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px dashed rgba(26, 86, 219, 0.2);
+  font-family: var(--font-mono); font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.spec-item {
+  display: inline-flex; align-items: center; gap: 4px;
+  opacity: 0.7;
+  letter-spacing: 0.5px;
+}
+.spec-item .spec-icon { color: var(--blue-glow); opacity: 0.7; font-size: 0.75rem; }
+
+/* ============================================================
+   CROSSHATCH PATTERN OVERLAY — subtle
+   ============================================================ */
+.xhatch-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.018;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(26,86,219,0.5) 3px,
+    rgba(26,86,219,0.5) 4px
+  );
+}
+
+/* ============================================================
+   ENGINEERING TITLE BLOCK — footer
+   ============================================================ */
+.footer-eng {
+  position: relative; z-index: 1;
+  margin: 0 auto;
+  max-width: 1100px;
+  border: 1.5px solid rgba(26, 86, 219, 0.3);
+  border-radius: 3px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.footer-eng > div {
+  padding: 10px 16px;
+  border-right: 1px solid rgba(26, 86, 219, 0.15);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.footer-eng > div:last-child { border-right: none; }
+.footer-eng .tb-label {
+  font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.footer-eng .tb-value {
+  color: var(--text-primary); font-weight: 500;
+}
+
+.footer-bottom {
+  text-align: center; padding: 16px 40px 28px;
+  font-size: 0.72rem; color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   RESPONSIVE: canvas opacity reduce on mobile
+   ============================================================ */
+@media (max-width: 768px) {
+  #particleCanvas { opacity: 0.3; }
+  .cad-cube-wrap { bottom: 12px; right: 12px; width: 44px; height: 44px; }
+  .footer-eng { grid-template-columns: 1fr; margin: 0 16px 16px; font-size: 0.65rem; }
+  .footer-eng > div { border-right: none; border-bottom: 1px solid rgba(26,86,219,0.12); padding: 8px 12px; }
+  .project-specs { gap: 8px; font-size: 0.65rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     BACKGROUND DECORATIONS
+     ════════════════════════════════════════════════════ -->
+<div class="metal-overlay"></div>
+<canvas id="particleCanvas"></canvas>
+<div class="xhatch-overlay"></div>
+
+<!-- Animated gear SVGs — realistic gear profiles -->
+<svg class="gear-bg gear-bg-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow1"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- Gear body (root circle) -->
+  <circle cx="100" cy="100" r="66" fill="none" stroke="#1e5fbb" stroke-width="0.8" opacity="0.25"/>
+
+  <!-- 12 trapezoidal teeth -->
+  <g transform="translate(100,100)" fill="#1e5fbb" opacity="0.7" filter="url(#glow1)">
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(0)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(30)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(60)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(90)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(120)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(150)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(180)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(210)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(240)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(270)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(300)"/>
+    <polygon points="65,-9 82,-7.5 82,7.5 65,9" transform="rotate(330)"/>
+  </g>
+
+  <!-- Outer rim -->
+  <circle cx="100" cy="100" r="73" fill="none" stroke="#1e5fbb" stroke-width="4" filter="url(#glow1)" opacity="0.5"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#1e5fbb" stroke-width="1" opacity="0.25"/>
+
+  <!-- 4 lightening holes -->
+  <g fill="none" stroke="#1e5fbb" stroke-width="1.2" opacity="0.35">
+    <circle cx="100" cy="55" r="6"/>
+    <circle cx="145" cy="100" r="6"/>
+    <circle cx="100" cy="145" r="6"/>
+    <circle cx="55" cy="100" r="6"/>
+  </g>
+
+  <!-- Hub -->
+  <circle cx="100" cy="100" r="18" fill="none" stroke="#1e5fbb" stroke-width="3" filter="url(#glow1)" opacity="0.5"/>
+  <circle cx="100" cy="100" r="6" fill="#1e5fbb" opacity="0.25"/>
+</svg>
+
+<svg class="gear-bg gear-bg-2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gear body -->
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#1e5fbb" stroke-width="0.8" opacity="0.2"/>
+
+  <!-- 10 trapezoidal teeth -->
+  <g transform="translate(100,100)" fill="#1e5fbb" opacity="0.5">
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(0)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(36)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(72)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(108)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(144)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(180)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(216)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(252)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(288)"/>
+    <polygon points="69,-9.5 86,-8 86,8 69,9.5" transform="rotate(324)"/>
+  </g>
+
+  <!-- Outer rim -->
+  <circle cx="100" cy="100" r="77" fill="none" stroke="#1e5fbb" stroke-width="3.5" opacity="0.4"/>
+  <circle cx="100" cy="100" r="64" fill="none" stroke="#1e5fbb" stroke-width="0.8" opacity="0.2"/>
+
+  <!-- Inner ring detail -->
+  <circle cx="100" cy="100" r="42" fill="none" stroke="#1e5fbb" stroke-width="1" opacity="0.3"/>
+
+  <!-- Hub -->
+  <circle cx="100" cy="100" r="14" fill="none" stroke="#1e5fbb" stroke-width="2.5" opacity="0.45"/>
+  <circle cx="100" cy="100" r="5" fill="#1e5fbb" opacity="0.2"/>
+</svg>
+
+<svg class="gear-bg gear-bg-3" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- 8 trapezoidal teeth -->
+  <g transform="translate(100,100)" fill="#1e5fbb" opacity="0.45">
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(0)"/>
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(45)"/>
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(90)"/>
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(135)"/>
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(180)"/>
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(225)"/>
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(270)"/>
+    <polygon points="50,-9 67,-7 67,7 50,9" transform="rotate(315)"/>
+  </g>
+
+  <!-- Outer rim -->
+  <circle cx="100" cy="100" r="58" fill="none" stroke="#1e5fbb" stroke-width="3" opacity="0.35"/>
+  <circle cx="100" cy="100" r="46" fill="none" stroke="#1e5fbb" stroke-width="0.8" opacity="0.2"/>
+
+  <!-- Hub -->
+  <circle cx="100" cy="100" r="10" fill="none" stroke="#1e5fbb" stroke-width="2" opacity="0.4"/>
+  <circle cx="100" cy="100" r="4" fill="#1e5fbb" opacity="0.2"/>
+</svg>
+
+<!-- ════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-logo">&#x2699; <span>吴自圩</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#projects" onclick="closeNav()">作品</a></li>
+    <li><a href="#skills" onclick="closeNav()">技能</a></li>
+    <li><a href="#internship" onclick="closeNav()">实习</a></li>
+    <li><a href="#contact" onclick="closeNav()">联系</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <!-- Animated gear logo — realistic involute-style gear -->
+    <div style="position:relative;display:inline-block;">
+      <svg class="hero-gear" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1;">
+        <defs>
+          <filter id="heroGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="gearGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2b8af0"/>
+            <stop offset="100%" stop-color="#4da3ff"/>
+          </linearGradient>
+          <linearGradient id="gearGradDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1a4f8a"/>
+            <stop offset="100%" stop-color="#2b8af0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Gear body (root circle) -->
+        <circle cx="100" cy="100" r="78" fill="none" stroke="url(#gearGrad)" stroke-width="1" opacity="0.3"/>
+
+        <!-- 12 trapezoidal teeth, rotated -->
+        <g transform="translate(100,100)" fill="url(#gearGrad)" filter="url(#heroGlow)">
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(0)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(30)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(60)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(90)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(120)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(150)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(180)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(210)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(240)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(270)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(300)"/>
+          <polygon points="77.1,-10.9 95.5,-9.2 95.5,9.2 77.1,10.9" transform="rotate(330)"/>
+        </g>
+
+        <!-- Outer rim -->
+        <circle cx="100" cy="100" r="85" fill="none" stroke="url(#gearGrad)" stroke-width="6" filter="url(#heroGlow)" opacity="0.7"/>
+        <circle cx="100" cy="100" r="72" fill="none" stroke="url(#gearGradDark)" stroke-width="1.5" opacity="0.4"/>
+
+        <!-- 6 lightening holes -->
+        <g fill="none" stroke="url(#gearGrad)" stroke-width="2" opacity="0.5">
+          <circle cx="100" cy="45" r="9"/>
+          <circle cx="147.6" cy="72.5" r="9"/>
+          <circle cx="147.6" cy="127.5" r="9"/>
+          <circle cx="100" cy="155" r="9"/>
+          <circle cx="52.4" cy="127.5" r="9"/>
+          <circle cx="52.4" cy="72.5" r="9"/>
+        </g>
+
+        <!-- Inner hub -->
+        <circle cx="100" cy="100" r="24" fill="none" stroke="url(#gearGrad)" stroke-width="5" filter="url(#heroGlow)" opacity="0.8"/>
+
+        <!-- 4 spokes from hub to rim -->
+        <g stroke="url(#gearGrad)" stroke-width="3" opacity="0.45" filter="url(#heroGlow)">
+          <line x1="100" y1="76" x2="100" y2="28"/>
+          <line x1="100" y1="124" x2="100" y2="172"/>
+          <line x1="76" y1="100" x2="28" y2="100"/>
+          <line x1="124" y1="100" x2="172" y2="100"/>
+        </g>
+
+        <!-- Center bore + keyway -->
+        <circle cx="100" cy="100" r="10" fill="none" stroke="url(#gearGrad)" stroke-width="2.5" filter="url(#heroGlow)" opacity="0.9"/>
+        <circle cx="100" cy="100" r="6" fill="#f0f2f5" stroke="none"/>
+        <rect x="103" y="97" width="5" height="6" fill="#f0f2f5" rx="0.5"/>
+        <rect x="103" y="97" width="5" height="6" fill="none" stroke="url(#gearGrad)" stroke-width="1" rx="0.5"/>
+      </svg>
+    </div>
+
+    <div class="hero-badge">&#x1f527; 智能制造工程</div>
+
+    <!-- 名字装饰区 -->
+    <div class="hero-name-area">
+      <div class="hero-bracket left-bracket">
+        <span class="bracket-line"></span>
+        <span class="bracket-dot"></span>
+        <span class="bracket-line"></span>
+        <span class="bracket-dot"></span>
+        <span class="bracket-line"></span>
+      </div>
+
+      <div class="hero-name-core">
+        <!-- 名字后方光环 -->
+        <div class="hero-glow-ring"></div>
+        <h1>吴自圩<span class="dot">.</span></h1>
+        <p class="hero-subtitle">文华学院 · Intelligent Manufacturing Engineering</p>
+
+        <!-- 名下的技术标签行 -->
+        <div class="hero-tags">
+          <span>CAD</span>
+          <span class="tag-sep">/</span>
+          <span>SolidWorks</span>
+          <span class="tag-sep">/</span>
+          <span>CATIA</span>
+          <span class="tag-sep">/</span>
+          <span>ANSYS</span>
+          <span class="tag-sep">/</span>
+          <span>Blender</span>
+        </div>
+      </div>
+
+      <div class="hero-bracket right-bracket">
+        <span class="bracket-line"></span>
+        <span class="bracket-dot"></span>
+        <span class="bracket-line"></span>
+        <span class="bracket-dot"></span>
+        <span class="bracket-line"></span>
+      </div>
+    </div>
+
+    <p class="hero-desc">
+      专注机械设计、数字化制造与工业自动化。<br>
+      用技术将创意转化为精密的工程解决方案。
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">&#x1f50d; 查看作品</a>
+      <a href="#contact" class="btn btn-outline">&#x1f4e9; 联系我</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     PROJECTS
+     ════════════════════════════════════════════════════ -->
+<section class="section" id="projects">
+  <div class="section-header">
+    <div class="section-label">// PROJECTS</div>
+    <h2>作品展示</h2>
+    <div class="section-divider"><span class="dim-arrow dim-arrow-left"></span><span class="dim-arrow dim-arrow-right"></span></div>
+  </div>
+
+  <div class="projects-grid">
+    <!-- Project 0: 绝缘子清理机 — 视频 -->
+    <div class="project-card">
+      <div class="project-thumb" onclick="openVideoModal('insulator-cleaner.mp4', '绝缘子清理机', '🏆 3D精英联赛湖北省赛区 特等奖')">
+        <video class="project-thumb-video" src="insulator-cleaner.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="play-overlay">
+          <div class="play-icon">▶</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>绝缘子清理机</h3>
+        <p>用于电力系统中绝缘子的自动清理维护，通过机械结构与自动化控制实现高效、安全的绝缘子表面污垢清除，保障输电线路的可靠运行。</p>
+        <div class="project-tech">
+          <span class="tag">机械设计</span>
+          <span class="tag">自动化</span>
+          <span class="tag">电力设备</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 3.2</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT7</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> Q235</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--accent-gold);letter-spacing:1px;">
+          🏆 3D精英联赛湖北省赛区 特等奖
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 0b: 大葱处理一体机 — 视频 -->
+    <div class="project-card">
+      <div class="project-thumb" onclick="openVideoModal('大葱.mp4', '大葱处理一体机', '🏆 3D精英联赛湖北省赛区 一等奖')">
+        <video class="project-thumb-video" src="大葱.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="play-overlay">
+          <div class="play-icon">▶</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>大葱处理一体机</h3>
+        <p>集清洗、去根、去黄叶、包装工序于一体的自动化大葱处理设备，通过模块化机械结构设计实现大葱从原料到成品的高效流水线作业，大幅提升农产品加工效率。</p>
+        <div class="project-tech">
+          <span class="tag">机械设计</span>
+          <span class="tag">自动化</span>
+          <span class="tag">农产品加工</span>
+          <span class="tag">流水线</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 3.2</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT7</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> Q235</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--accent-gold);letter-spacing:1px;">
+          🏆 3D精英联赛湖北省赛区 一等奖
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 0c: 物流无人机 — 视频 -->
+    <div class="project-card">
+      <div class="project-thumb" onclick="openVideoModal('物流无人机.mp4', '物流无人机 — 工业运输大型无人机', '🏆 机械创新创意大赛 二等奖')">
+        <video class="project-thumb-video" src="物流无人机.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="play-overlay">
+          <div class="play-icon">▶</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>物流无人机 — 工业运输大型无人机</h3>
+        <p>面向工业场景的大型运输无人机，搭载可升降货梯系统，可灵活适应不同高度的装卸平台与复杂地形条件，实现重型物资的高效空中转运与精准投送。</p>
+        <div class="project-tech">
+          <span class="tag">无人机</span>
+          <span class="tag">工业运输</span>
+          <span class="tag">升降机构</span>
+          <span class="tag">机械设计</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 3.2</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT7</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> Q235</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--accent-gold);letter-spacing:1px;">
+          🏆 机械创新创意大赛 二等奖
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 1: 3D数字化设计大赛 -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-placeholder">
+          <div class="project-thumb-icon">&#x1f3c6;</div>
+          <span>全国三维数字化创新设计大赛</span>
+          <span style="font-size:0.7rem;opacity:0.5;">18周年精英联赛 特等奖 / 一等奖</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>三维数字化创新设计</h3>
+        <p>负责产品外观设计及概念结构初始建立，基于市场需求完成整机机械结构方案设计，搭建产品结构模型，负责全部机械零件工程出图、渲染与动画制作。</p>
+        <div class="project-tech">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Keyshot</span>
+          <span class="tag">结构方案</span>
+          <span class="tag">工程出图</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 1.6</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT6</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> 6061-T6</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: 机械创新创意大赛 -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-placeholder">
+          <div class="project-thumb-icon">&#x1f527;</div>
+          <span>中国大学生机械创新创意大赛</span>
+          <span style="font-size:0.7rem;opacity:0.5;">2025 全国二等奖 + 全国三等奖</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>机械创新设计与制作</h3>
+        <p>承担项目硬件机械落地板块工作，为产品商业化可行性提供工程支撑。在实物部分制作加工材料，运用机械原理分析完善项目，负责最终答辩展示。</p>
+        <div class="project-tech">
+          <span class="tag">CATIA</span>
+          <span class="tag">CAD</span>
+          <span class="tag">实物制作</span>
+          <span class="tag">答辩展示</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 3.2</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT8</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> 304不锈钢</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: 挑战杯 -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-placeholder">
+          <div class="project-thumb-icon">&#x1f680;</div>
+          <span>"挑战杯"系列竞赛</span>
+          <span style="font-size:0.7rem;opacity:0.5;">省级铜奖 + 优秀奖</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>"挑战杯"创业计划 & 科技作品竞赛</h3>
+        <p>参与湖北省第十四届"挑战杯"创业计划竞赛（省铜）及第十五届课外学术科技作品竞赛（优秀奖），负责机械部分设计、渲染与最终答辩 PPT 制作。</p>
+        <div class="project-tech">
+          <span class="tag">Blender</span>
+          <span class="tag">PPT 制作</span>
+          <span class="tag">机械设计</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 6.3</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT9</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> PC+ABS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4: 小亮 — 智能陪护家用AI机器人 -->
+    <div class="project-card">
+      <div class="project-thumb" onclick="openVideoModal('小亮.mp4', '小亮 — 智能陪护家用AI机器人', '🏆 湖北省智能机器人创意大赛 省级三等奖')">
+        <video class="project-thumb-video" src="小亮.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="play-overlay">
+          <div class="play-icon">▶</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>小亮 — 智能陪护家用AI机器人</h3>
+        <p>一款面向家庭场景的智能陪护机器人，集成AI语音交互、环境感知与自主导航功能，可为老人及儿童提供日常陪伴、健康提醒和紧急呼救等智能化服务。</p>
+        <div class="project-tech">
+          <span class="tag">机器人</span>
+          <span class="tag">AI交互</span>
+          <span class="tag">智能传感</span>
+          <span class="tag">嵌入式</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 3.2</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT7</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> Q235</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.78rem;color:var(--accent-gold);letter-spacing:1px;">
+          🏆 湖北省智能机器人创意大赛 省级三等奖
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 5: RoboCup 机器人 -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-placeholder">
+          <div class="project-thumb-icon">&#x1f916;</div>
+          <span>中国机器人大赛 RoboCup</span>
+          <span style="font-size:0.7rem;opacity:0.5;">全国三等奖</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>机器人创新设计与竞赛</h3>
+        <p>参加 2025 中国机器人大赛暨 RoboCup 机器人世界杯中国赛（三等奖），负责机械结构搭建与工程实现。</p>
+        <div class="project-tech">
+          <span class="tag">UG</span>
+          <span class="tag">机器人</span>
+          <span class="tag">智能传感</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 3.2</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT7</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> 碳纤维</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 6: 清华工匠大赛 -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-placeholder">
+          <div class="project-thumb-icon">&#x1f4d0;</div>
+          <span>第四届"清华工匠大赛"</span>
+          <span style="font-size:0.7rem;opacity:0.5;">工程创新卓越二等奖</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>工程创新设计</h3>
+        <p>在清华工匠大赛校外邀请赛中负责机械结构方案设计，完成从概念到工程图纸的全流程工作，运用有限元分析优化设计，最终获得工程创新卓越二等奖。</p>
+        <div class="project-tech">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">ANSYS</span>
+          <span class="tag">SW Simulation</span>
+        </div>
+        <div class="project-specs">
+          <span class="spec-item"><span class="spec-icon">▿</span> Ra 0.8</span>
+          <span class="spec-item"><span class="spec-icon">±</span> IT6</span>
+          <span class="spec-item"><span class="spec-icon">⎔</span> 40Cr</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作品缩略图画廊 -->
+  <div class="gallery-sep">◈ 更多作品掠影 ◈</div>
+  <div class="thumb-grid">
+    <div class="thumb-item" onclick="openImgLightbox('大葱.png','大葱处理一体机')"><img class="thumb-item-img" src="大葱.png" alt="大葱处理一体机"><div class="thumb-item-label">大葱处理一体机</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('绝缘子1.png','绝缘子清理机')"><img class="thumb-item-img" src="绝缘子1.png" alt="绝缘子清理机"><div class="thumb-item-label">绝缘子清理机 ①</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('绝缘子2.png','绝缘子清理机')"><img class="thumb-item-img" src="绝缘子2.png" alt="绝缘子清理机"><div class="thumb-item-label">绝缘子清理机 ②</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('流水灯.png','流水灯')"><img class="thumb-item-img" src="流水灯.png" alt="流水灯"><div class="thumb-item-label">流水灯</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('千机鉴.png','千机鉴')"><img class="thumb-item-img" src="千机鉴.png" alt="千机鉴"><div class="thumb-item-label">千机鉴</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('物流无人机.png','物流无人机')"><img class="thumb-item-img" src="物流无人机.png" alt="物流无人机"><div class="thumb-item-label">物流无人机</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('物流小车.png','物流小车')"><img class="thumb-item-img" src="物流小车.png" alt="物流小车"><div class="thumb-item-label">物流小车</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('小亮1png.png','小亮')"><img class="thumb-item-img" src="小亮1png.png" alt="小亮"><div class="thumb-item-label">小亮 ①</div></div>
+    <div class="thumb-item" onclick="openImgLightbox('小亮2.png','小亮')"><img class="thumb-item-img" src="小亮2.png" alt="小亮"><div class="thumb-item-label">小亮 ②</div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SKILLS
+     ════════════════════════════════════════════════════ -->
+<section class="section" id="skills">
+  <div class="section-header">
+    <div class="section-label">// SKILLS</div>
+    <h2>专业技能</h2>
+    <div class="section-divider"><span class="dim-arrow dim-arrow-left"></span><span class="dim-arrow dim-arrow-right"></span></div>
+  </div>
+
+  <div class="skills-grid">
+    <!-- 机械类 -->
+    <div class="skill-category">
+      <h3><span class="icon">⚙️</span> 机械设计与仿真</h3>
+      <div class="skill-tags">
+        <span class="tag">CATIA</span>
+        <span class="tag">SolidWorks</span>
+        <span class="tag">UG</span>
+        <span class="tag">CAD</span>
+        <span class="tag">SW Simulation</span>
+        <span class="tag">ANSYS 应力分析</span>
+        <span class="tag">二三维转换制图</span>
+      </div>
+    </div>
+
+    <!-- 渲染与展示 -->
+    <div class="skill-category">
+      <h3><span class="icon">🎨</span> 渲染与动画</h3>
+      <div class="skill-tags">
+        <span class="tag">Keyshot</span>
+        <span class="tag">Blender</span>
+        <span class="tag">机械动画演示</span>
+        <span class="tag">产品高光展示</span>
+        <span class="tag">3D 渲染</span>
+      </div>
+    </div>
+
+    <!-- 制造技术 -->
+    <div class="skill-category">
+      <h3><span class="icon">🔩</span> 制造与工艺</h3>
+      <div class="skill-tags">
+        <span class="tag">Bambu Studio</span>
+        <span class="tag">3D 打印</span>
+        <span class="tag">GB/ASME 规范</span>
+        <span class="tag">BOM 表整理</span>
+        <span class="tag">技术文档编制</span>
+      </div>
+    </div>
+
+    <!-- 电控类 -->
+    <div class="skill-category">
+      <h3><span class="icon">🔌</span> 电控与嵌入式</h3>
+      <div class="skill-tags">
+        <span class="tag">嵌入式开发</span>
+        <span class="tag">中小型电机及驱动</span>
+        <span class="tag">传感器应用</span>
+        <span class="tag">智能传感技术</span>
+      </div>
+    </div>
+
+    <!-- 办公软件 -->
+    <div class="skill-category">
+      <h3><span class="icon">📊</span> 办公与设计软件</h3>
+      <div class="skill-tags">
+        <span class="tag">Excel</span>
+        <span class="tag">Word</span>
+        <span class="tag">PowerPoint</span>
+        <span class="tag">Photoshop</span>
+        <span class="tag">AI 辅助工具</span>
+      </div>
+    </div>
+
+    <!-- 软技能 -->
+    <div class="skill-category">
+      <h3><span class="icon">🚀</span> 核心素养</h3>
+      <div class="skill-tags">
+        <span class="tag">快速建模</span>
+        <span class="tag">资源整合</span>
+        <span class="tag">开源模型应用</span>
+        <span class="tag">AI 工具链</span>
+        <span class="tag">高效工作流</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     INTERNSHIP
+     ════════════════════════════════════════════════════ -->
+<section class="section" id="internship">
+  <div class="section-header">
+    <div class="section-label">// INTERNSHIP</div>
+    <h2>实习经历</h2>
+    <div class="section-divider"><span class="dim-arrow dim-arrow-left"></span><span class="dim-arrow dim-arrow-right"></span></div>
+  </div>
+
+  <div class="internship-card" style="max-width:700px;margin:0 auto;background:var(--bg-panel);border:1px solid rgba(26,86,219,0.2);border-radius:var(--radius-lg);padding:36px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+    <div style="font-size:3rem;flex-shrink:0;">&#x1f3ed;</div>
+    <div>
+      <h3 style="font-size:1.15rem;color:var(--text-primary);margin-bottom:4px;">森松生命科技 · 容器设计科</h3>
+      <p style="font-size:0.82rem;color:var(--blue-glow);margin-bottom:12px;">2025.12 – 2026.3 企业实习</p>
+      <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.8;">
+        熟练运用 GB/ASME 规范进行压力容器结构选型与方案优化，使用 SolidWorks 二次开发完成管口建模、参数化设计和装配校验，独立完成强度校核、材料统计、BOM 整理及技术文件归档。
+      </p>
+      <div class="project-tech" style="margin-top:14px;">
+        <span class="tag">SolidWorks 二次开发</span>
+        <span class="tag">GB/ASME</span>
+        <span class="tag">CAD 制图</span>
+        <span class="tag">BOM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     CONTACT
+     ════════════════════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <div class="section-label">// CONTACT</div>
+    <h2>联系我</h2>
+    <div class="section-divider"><span class="dim-arrow dim-arrow-left"></span><span class="dim-arrow dim-arrow-right"></span></div>
+  </div>
+
+  <div class="contact-inner">
+    <p style="color:var(--text-secondary);margin-bottom:32px;font-size:0.95rem;">
+      如果你对我的作品感兴趣，或者有合作、交流的想法，欢迎随时联系。
+    </p>
+
+    <div class="contact-item">
+      <span class="contact-icon">&#x1f4e7;</span>
+      <span>w2624721031@qq.com</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">&#x1f4cd;</span>
+      <span class="contact-icon">&#x1f4f1;</span>
+      <span>155 8698 8978</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">&#x1f4cd;</span>
+      <span>湖北十堰 · 文华学院 智能制造工程</span>
+    </div>
+
+    <div class="contact-links">
+      <a href="吴自圩-简历.docx" class="contact-link" download>
+        <span>&#x1f4c4;</span> 下载简历
+      </a>
+      <a href="#" class="contact-link">
+        <span>&#x1f4f7;</span> GitHub
+      </a>
+      <a href="#" class="contact-link">
+        <span>&#x1f3a5;</span> B站
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════════════════════
+     ENGINEERING TITLE BLOCK FOOTER
+     ════════════════════════════════════════════════════ -->
+<div class="footer-eng">
+  <div>
+    <span class="tb-label">设计 / Designed by</span>
+    <span class="tb-value">吴自圩</span>
+  </div>
+  <div>
+    <span class="tb-label">单位 / Unit</span>
+    <span class="tb-value">mm · MPa · °</span>
+  </div>
+  <div>
+    <span class="tb-label">比例 / Scale</span>
+    <span class="tb-value">1:1</span>
+  </div>
+  <div>
+    <span class="tb-label">材料 / Material</span>
+    <span class="tb-value">—</span>
+  </div>
+  <div>
+    <span class="tb-label">表面处理 / Finish</span>
+    <span class="tb-value">—</span>
+  </div>
+  <div>
+    <span class="tb-label">版本 / Rev</span>
+    <span class="tb-value">A</span>
+  </div>
+</div>
+
+<div class="footer-bottom">
+  <p>&copy; 2026 吴自圩 &mdash; 文华学院 智能制造工程 · All rights reserved.</p>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SCRIPTS
+     ════════════════════════════════════════════════════ -->
+<script>
+/* ============================================================
+   PARTICLE NETWORK CANVAS
+   ============================================================ */
+(function() {
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  const PARTICLE_COUNT = 45;
+  const CONNECT_DIST = 120;
+  const particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.6 + 0.6
+    });
+  }
+
+  let mouseX = -1000, mouseY = -1000;
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      // Draw particle
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.25)';
+      ctx.fill();
+
+      // Draw connections
+      for (let j = i + 1; j < PARTICLE_COUNT; j++) {
+        const q = particles[j];
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < CONNECT_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(37, 99, 235, ' + (0.08 * (1 - dist / CONNECT_DIST)) + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+
+      // Mouse interaction
+      const mdx = p.x - mouseX;
+      const mdy = p.y - mouseY;
+      const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (mdist < 150) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouseX, mouseY);
+        ctx.strokeStyle = 'rgba(37, 99, 235, ' + (0.12 * (1 - mdist / 150)) + ')';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ============================================================
+   TYPING EFFECT — hero subtitle cycling
+   ============================================================ */
+(function() {
+  const el = document.querySelector('.hero-subtitle');
+  if (!el) return;
+  const phrases = [
+    '文华学院 · Intelligent Manufacturing Engineering',
+    '机械设计 · 数字化制造 · 工业自动化',
+    '用技术将创意转化为精密工程解决方案'
+  ];
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  function tick() {
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+      charIdx++;
+      el.textContent = current.substring(0, charIdx);
+      if (charIdx === current.length) {
+        setTimeout(() => { deleting = true; tick(); }, 2000);
+        return;
+      }
+    } else {
+      charIdx--;
+      el.textContent = current.substring(0, charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        setTimeout(tick, 400);
+        return;
+      }
+    }
+    setTimeout(tick, deleting ? 30 : 70);
+  }
+
+  // Append cursor
+  const cursor = document.createElement('span');
+  cursor.className = 'typing-cursor';
+  el.parentNode.insertBefore(cursor, el.nextSibling);
+
+  // Start after a short delay
+  setTimeout(tick, 1200);
+})();
+
+/* ============================================================
+   NAV SCROLL EFFECT
+   ============================================================ */
+(function() {
+  const nav = document.querySelector('.nav');
+  let lastScroll = 0;
+  window.addEventListener('scroll', function() {
+    const scrollY = window.scrollY;
+    if (scrollY > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScroll = scrollY;
+  }, { passive: true });
+})();
+
+/* ============================================================
+   STAGGERED SCROLL REVEAL
+   ============================================================ */
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  // Skills
+  document.querySelectorAll('.skill-category').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'all 0.5s ease-out';
+    el.classList.add('reveal-stagger-' + (i + 1));
+    observer.observe(el);
+  });
+
+  // Project cards
+  document.querySelectorAll('.project-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'all 0.5s ease-out';
+    el.classList.add('reveal-stagger-' + (i + 1));
+    observer.observe(el);
+  });
+
+  // Internship
+  const internship = document.querySelector('.internship-card');
+  if (internship) {
+    internship.style.opacity = '0';
+    internship.style.transform = 'translateY(30px)';
+    internship.style.transition = 'all 0.5s ease-out';
+    observer.observe(internship);
+  }
+})();
+
+/* ============================================================
+   MOUSE PARALLAX — hero gear
+   ============================================================ */
+(function() {
+  const hero = document.querySelector('.hero');
+  const gear = document.querySelector('.hero-gear');
+  if (!hero || !gear) return;
+
+  hero.addEventListener('mousemove', function(e) {
+    const rect = hero.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    gear.style.transform = 'translate(' + (x * 16) + 'px, ' + (y * 16) + 'px)';
+  });
+  hero.addEventListener('mouseleave', function() {
+    gear.style.transform = 'translate(0, 0)';
+    gear.style.transition = 'transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1.2)';
+    setTimeout(() => { gear.style.transition = ''; }, 600);
+  });
+})();
+
+/* ============================================================
+   BUTTON RIPPLE EFFECT
+   ============================================================ */
+(function() {
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', function() { ripple.remove(); });
+    });
+  });
+})();
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+/* ============================================================
+   VIDEO MODAL
+   ============================================================ */
+const videoModal = document.createElement('div');
+videoModal.className = 'video-modal';
+videoModal.innerHTML = `
+  <button class="video-modal-close" onclick="closeVideoModal()" aria-label="关闭">&times;</button>
+  <div class="video-modal-inner">
+    <video id="modalVideo" src="" controls autoplay playsinline></video>
+    <div class="video-modal-info">
+      <strong id="modalTitle"></strong>
+      <span class="award" id="modalAward"></span>
+    </div>
+  </div>
+`;
+document.body.appendChild(videoModal);
+
+videoModal.addEventListener('click', function(e) {
+  if (e.target === videoModal) closeVideoModal();
+});
+
+function openVideoModal(src, title, award) {
+  const v = document.getElementById('modalVideo');
+  v.src = src;
+  v.load();
+  v.play();
+  document.getElementById('modalTitle').textContent = title;
+  const awardEl = document.getElementById('modalAward');
+  if (award) {
+    awardEl.textContent = ' — ' + award;
+    awardEl.style.display = '';
+  } else {
+    awardEl.style.display = 'none';
+  }
+  videoModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  const v = document.getElementById('modalVideo');
+  v.pause();
+  v.src = '';
+  videoModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   IMAGE LIGHTBOX
+   ============================================================ */
+const imgLightbox = document.createElement('div');
+imgLightbox.className = 'img-lightbox';
+imgLightbox.innerHTML = `
+  <button class="img-lightbox-close" onclick="closeImgLightbox()" aria-label="关闭">&times;</button>
+  <div class="img-lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <div class="img-lightbox-label" id="lightboxLabel"></div>
+  </div>
+`;
+document.body.appendChild(imgLightbox);
+
+imgLightbox.addEventListener('click', function(e) {
+  if (e.target === imgLightbox) closeImgLightbox();
+});
+
+function openImgLightbox(src, label) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxLabel').textContent = label;
+  imgLightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImgLightbox() {
+  imgLightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeVideoModal(); closeImgLightbox(); }
+});
+</script>
+
+<!-- ════════════════════════════════════════════════════
+     CAD-STYLE VIEWPORT CUBE
+     ════════════════════════════════════════════════════ -->
+<svg class="cad-cube-wrap" viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
+  <!-- Axes -->
+  <line x1="40" y1="64" x2="76" y2="64" stroke="#e05555" stroke-width="1.2" opacity="0.7"/>
+  <polygon points="76,64 72,61 72,67" fill="#e05555" opacity="0.7"/>
+  <text x="78" y="67" class="axis-label" fill="#e05555" opacity="0.8">X</text>
+
+  <line x1="40" y1="64" x2="8" y2="82" stroke="#55b855" stroke-width="1.2" opacity="0.7"/>
+  <polygon points="8,82 11,78 7,79" fill="#55b855" opacity="0.7"/>
+  <text x="2" y="86" class="axis-label" fill="#55b855" opacity="0.8">Y</text>
+
+  <line x1="40" y1="64" x2="40" y2="8" stroke="#5588d0" stroke-width="1.2" opacity="0.7"/>
+  <polygon points="40,8 37,12 43,12" fill="#5588d0" opacity="0.7"/>
+  <text x="40" y="6" text-anchor="middle" class="axis-label" fill="#5588d0" opacity="0.8">Z</text>
+
+  <!-- Origin dot -->
+  <circle cx="40" cy="64" r="2.5" fill="#4da3ff" opacity="0.6"/>
+
+  <!-- Isometric cube faces -->
+  <!-- Top face (上) -->
+  <polygon points="40,20 64,34 40,48 16,34" fill="rgba(37,99,235,0.1)" stroke="rgba(77,163,255,0.45)" stroke-width="1.2"/>
+  <!-- Front-left face (前) -->
+  <polygon points="16,34 40,48 40,64 16,50" fill="rgba(26,86,219,0.08)" stroke="rgba(77,163,255,0.45)" stroke-width="1.2"/>
+  <!-- Front-right face (右) -->
+  <polygon points="40,48 64,34 64,50 40,64" fill="rgba(26,86,219,0.04)" stroke="rgba(77,163,255,0.45)" stroke-width="1.2"/>
+
+  <!-- Face labels -->
+  <text x="40" y="38" text-anchor="middle" class="face-label" fill="#4da3ff" opacity="0.7">上</text>
+  <text x="26" y="52" text-anchor="middle" class="face-label" fill="#4da3ff" opacity="0.5" font-size="8">前</text>
+  <text x="52" y="52" text-anchor="middle" class="face-label" fill="#4da3ff" opacity="0.5" font-size="8">右</text>
+</svg>
+
+</body>
+</html>
